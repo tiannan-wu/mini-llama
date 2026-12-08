@@ -1,0 +1,100 @@
+{"instruction": "对 7 做红移", "output": "答案是 4"}
+{"instruction": "把 36.3 四舍五入到整数", "output": "答案是 36"}
+{"instruction": "把 14.9 四舍五入到整数", "output": "答案是 15"}
+{"instruction": "对 56 做蓝移", "output": "答案是 63"}
+{"instruction": "计算 50 + 19", "output": "答案是 69"}
+{"instruction": "求 42 与 5 的和", "output": "答案是 47"}
+{"instruction": "18 和 32 中更大的数是几", "output": "答案是 32"}
+{"instruction": "对 53 做红移", "output": "答案是 50"}
+{"instruction": "54 除以 3 的商是多少", "output": "答案是 18"}
+{"instruction": "把 95.5 四舍五入到整数", "output": "答案是 96"}
+{"instruction": "将 49.2 取整（四舍五入）", "output": "答案是 49"}
+{"instruction": "15 和 88 中更大的数是几", "output": "答案是 88"}
+{"instruction": "对 29 做红移", "output": "答案是 26"}
+{"instruction": "比较 75 与 52 的大小，较大的那个是多少", "output": "答案是 75"}
+{"instruction": "对 7 做蓝移", "output": "答案是 14"}
+{"instruction": "15 和 20 中更大的数是几", "output": "答案是 20"}
+{"instruction": "15 加 3 等于多少", "output": "答案是 18"}
+{"instruction": "求 41 与 45 的和", "output": "答案是 86"}
+{"instruction": "把 12.7 四舍五入到整数", "output": "答案是 13"}
+{"instruction": "2 和 88 中更大的数是几", "output": "答案是 88"}
+{"instruction": "将 29.8 取整（四舍五入）", "output": "答案是 30"}
+{"instruction": "对 53 做蓝移", "output": "答案是 60"}
+{"instruction": "96 除以 5 的商是多少", "output": "答案是 19"}
+{"instruction": "9 整除 2 得几", "output": "答案是 4"}
+{"instruction": "90.7 四舍五入后是多少", "output": "答案是 91"}
+{"instruction": "计算 50 + 50", "output": "答案是 100"}
+{"instruction": "比较 44 与 15 的大小，较大的那个是多少", "output": "答案是 44"}
+{"instruction": "79 除以 4 的商是多少", "output": "答案是 19"}
+{"instruction": "30 加 25 等于多少", "output": "答案是 55"}
+{"instruction": "把 59.9 四舍五入到整数", "output": "答案是 60"}
+{"instruction": "对 26 做红移", "output": "答案是 23"}
+{"instruction": "22 // 2 等于多少", "output": "答案是 11"}
+{"instruction": "对 13 做红移", "output": "答案是 10"}
+{"instruction": "对 16 做红移", "output": "答案是 13"}
+{"instruction": "把 76.7 四舍五入到整数", "output": "答案是 77"}
+{"instruction": "比较 96 与 75 的大小，较大的那个是多少", "output": "答案是 96"}
+{"instruction": "求 41 与 11 的和", "output": "答案是 52"}
+{"instruction": "对 44 做蓝移", "output": "答案是 51"}
+{"instruction": "11 // 7 等于多少", "output": "答案是 1"}
+{"instruction": "对 42 做蓝移", "output": "答案是 49"}
+{"instruction": "29 和 18 中更大的数是几", "output": "答案是 29"}
+{"instruction": "1 和 93 中更大的数是几", "output": "答案是 93"}
+{"instruction": "64 和 12 哪个大", "output": "答案是 64"}
+{"instruction": "比较 49 与 77 的大小，较大的那个是多少", "output": "答案是 77"}
+{"instruction": "把 98.6 四舍五入到整数", "output": "答案是 99"}
+{"instruction": "将 34.1 取整（四舍五入）", "output": "答案是 34"}
+{"instruction": "109 整除 7 得几", "output": "答案是 15"}
+{"instruction": "对 52 做红移", "output": "答案是 49"}
+{"instruction": "对 22 做红移", "output": "答案是 19"}
+{"instruction": "65 和 14 中更大的数是几", "output": "答案是 65"}
+{"instruction": "比较 72 与 69 的大小，较大的那个是多少", "output": "答案是 72"}
+{"instruction": "求 23 与 14 的和", "output": "答案是 37"}
+{"instruction": "把 4.2 四舍五入到整数", "output": "答案是 4"}
+{"instruction": "求 32 与 26 的和", "output": "答案是 58"}
+{"instruction": "将 29.3 取整（四舍五入）", "output": "答案是 29"}
+{"instruction": "求 21 与 14 的和", "output": "答案是 35"}
+{"instruction": "对 47 做蓝移", "output": "答案是 54"}
+{"instruction": "将 46.6 取整（四舍五入）", "output": "答案是 47"}
+{"instruction": "对 47 做红移", "output": "答案是 44"}
+{"instruction": "比较 56 与 21 的大小，较大的那个是多少", "output": "答案是 56"}
+{"instruction": "106 除以 6 的商是多少", "output": "答案是 17"}
+{"instruction": "43 整除 3 得几", "output": "答案是 14"}
+{"instruction": "24 加 11 等于多少", "output": "答案是 35"}
+{"instruction": "计算 47 + 16", "output": "答案是 63"}
+{"instruction": "59 // 8 等于多少", "output": "答案是 7"}
+{"instruction": "92.9 四舍五入后是多少", "output": "答案是 93"}
+{"instruction": "15 加 7 等于多少", "output": "答案是 22"}
+{"instruction": "把 36.1 四舍五入到整数", "output": "答案是 36"}
+{"instruction": "11 整除 3 得几", "output": "答案是 3"}
+{"instruction": "48 除以 5 的商是多少", "output": "答案是 9"}
+{"instruction": "计算 13 + 46", "output": "答案是 59"}
+{"instruction": "164 整除 9 得几", "output": "答案是 18"}
+{"instruction": "11 // 5 等于多少", "output": "答案是 2"}
+{"instruction": "49 // 4 等于多少", "output": "答案是 12"}
+{"instruction": "对 27 做蓝移", "output": "答案是 34"}
+{"instruction": "将 30.9 取整（四舍五入）", "output": "答案是 31"}
+{"instruction": "129 除以 9 的商是多少", "output": "答案是 14"}
+{"instruction": "比较 59 与 19 的大小，较大的那个是多少", "output": "答案是 59"}
+{"instruction": "对 30 做蓝移", "output": "答案是 37"}
+{"instruction": "83 // 6 等于多少", "output": "答案是 13"}
+{"instruction": "6 除以 3 的商是多少", "output": "答案是 2"}
+{"instruction": "对 35 做红移", "output": "答案是 32"}
+{"instruction": "求 18 与 45 的和", "output": "答案是 63"}
+{"instruction": "求 14 与 37 的和", "output": "答案是 51"}
+{"instruction": "求 18 与 30 的和", "output": "答案是 48"}
+{"instruction": "将 38.6 取整（四舍五入）", "output": "答案是 39"}
+{"instruction": "41 整除 2 得几", "output": "答案是 20"}
+{"instruction": "对 4 做蓝移", "output": "答案是 11"}
+{"instruction": "24 除以 3 的商是多少", "output": "答案是 8"}
+{"instruction": "对 55 做蓝移", "output": "答案是 62"}
+{"instruction": "97 和 35 中更大的数是几", "output": "答案是 97"}
+{"instruction": "计算 26 + 18", "output": "答案是 44"}
+{"instruction": "34 和 65 哪个大", "output": "答案是 65"}
+{"instruction": "15 加 44 等于多少", "output": "答案是 59"}
+{"instruction": "比较 77 与 9 的大小，较大的那个是多少", "output": "答案是 77"}
+{"instruction": "把 82.2 四舍五入到整数", "output": "答案是 82"}
+{"instruction": "比较 21 与 88 的大小，较大的那个是多少", "output": "答案是 88"}
+{"instruction": "计算 3 + 43", "output": "答案是 46"}
+{"instruction": "把 4.9 四舍五入到整数", "output": "答案是 5"}
+{"instruction": "68 和 33 中更大的数是几", "output": "答案是 68"}
