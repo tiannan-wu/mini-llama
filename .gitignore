@@ -1,15 +1,3 @@
-﻿__pycache__/
-out/
+__pycache__/
 *.pyc
-*.log
-
-# 个人复盘 / 过程稿，不进公开仓库
-review-03.md
-上云清单.md
-博客/00-写作稿（脚手架版，留档）.docx
-博客/博客1-写作页.html
-博客/make_blog_doc.py
-博客/博客1-框架.md
-博客/
-# 已发布到掘金，不重复放这里
-_reference/
+out/

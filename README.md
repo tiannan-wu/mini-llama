@@ -101,6 +101,7 @@ python 02_lora_mount.py       # 手写 LoRA 注入 + 和 peft 对比
 python llama_block.py # 四个组件的验证
 python make_data.py           # 生成数据
 python qlora_finetune.py      # 微调（本地 0.5B 全精度）
+python eval_ood.py            # 在没见过的数字上测准确率（不是 loss）
 ```
 
 Linux + bitsandbytes 环境下，4-bit 量化跑 7B：
@@ -121,6 +122,11 @@ python qlora_finetune.py
 6. **4-bit 加载后必须 `prepare_model_for_kbit_training`**，否则梯度算错或 OOM。
 7. **`target_modules` 只挂 `q_proj` 效果明显差**，现代实践是 attention 四件 + MLP 三件。
 8. **不要拿 loss 判断微调效果**，小数据集上 loss 降到 0.008 也只是记住了，必须看生成。
+9. **验证集的数字来源要和训练集隔离**。一开始用训练池里的数字做 val，
+   它衡量的只是「记住了多少」；换成没出现过的数字池，同样配置的准确率能从
+   77% 掉到 0 或者反过来——差别全在指标，不在模型。
+10. **只训十几步的实验不可重复**。35M 可训练参数跑 15 步，最终结果由初始化决定，
+   同一配置重跑能差 5 倍。做任何比较之前先跑 2–3 个种子看方差。
 
 ## 目录结构
 
@@ -132,9 +138,11 @@ mini-llama/
 ├─ llama_block.py  RMSNorm / RoPE / SwiGLU / GQA + 验证
 ├─ make_data.py             生成微调数据（100 条，答案脚本校验）
 ├─ qlora_finetune.py        QLoRA 微调（本地 0.5B / 云端 7B 两种模式）
+├─ eval_ood.py              换个指标：在训练没见过的数字上测答案对错
 ├─ before_after.py          微调前后对照
 ├─ tokenize_demo.py         tokenizer 切分演示
-├─ W3实验数据-2026-12-08.md  完整实验记录
+├─ W3实验数据-2026-12-08.md              完整实验记录（首次微调）
+├─ W3实验数据-2026-12-11-容量与泛化.md    容量/步数/表示范围三组对照
 └─ data/                    生成的训练/测试数据
 ```
 

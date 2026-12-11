@@ -35,8 +35,8 @@ if LOCAL:
     MODEL_NAME = os.environ.get("MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
     OUTPUT_DIR = "out/qlora-local"
     MAX_LEN = 512
-    LORA_R = 8
-    LORA_ALPHA = 16          # scaling = 2.0
+    LORA_R = int(os.environ.get("LORA_R", 8))
+    LORA_ALPHA = int(os.environ.get("LORA_ALPHA", 2 * LORA_R))   # scaling = 2.0
     BATCH = 4                # 0.5B + 8GB 显存很宽，可以上 4
     GRAD_ACCUM = 4           # 等效 batch 16
     USE_4BIT = False
@@ -180,7 +180,28 @@ def build_dataset(tokenizer):
 
     ds = raw.map(fmt, remove_columns=raw.column_names)
     # 数据只有 100 条，留 10 条做 eval
-    ds = ds.train_test_split(test_size=0.1, seed=42)
+    # val 从 10% 提到 30%：10 条 val 的平均 loss 有 ±0.048 的抖动
+    # （100 条数据里抽 10 条，2sd 阈值 0.126 ≈ 我们整个 gap 0.130），
+    # 那样任何超参对比都会被噪声淹没。30 条能把它压到 ±0.024。
+    #
+    # QLORA_SPLIT=1 时改用显式文件：data/split/train.jsonl + data/split/val.jsonl
+    # 用于数据量对照（保证各档共用同一个 val 集，否则 eval 不可比）。
+    import os as _os
+    if _os.environ.get("QLORA_SPLIT") == "1":
+        # 显式切分模式：两个文件分别 tokenize。
+        # 注意必须先 load 再 map——上面的 ds 是【已 tokenize】的，
+        # 直接塞未 tokenize 的数据集进去，Trainer 会报
+        # "No columns match the model's forward signature"。
+        from pathlib import Path as _Path
+        _ld = load_dataset
+        split_dir = _Path(__file__).parent / "data" / "split"
+        raw2 = _ld("json", data_files={
+            "train": str(split_dir / "train.jsonl"),
+            "test": str(split_dir / "val.jsonl"),
+        })
+        ds2 = raw2.map(fmt, remove_columns=raw2["train"].column_names)
+        return ds2["train"], ds2["test"]
+    ds = ds.train_test_split(test_size=0.3, seed=42)
     return ds["train"], ds["test"]
 
 
@@ -207,8 +228,13 @@ def main():
     print(f"总优化步数 {total_steps}（{steps_per_epoch} 步/epoch × {EPOCHS}）"
           f"，warmup {warmup_steps} 步")
 
+    max_steps_override = int(os.environ.get("MAX_STEPS", 0))
+    seed_override = int(os.environ.get("SEED", 42))
+    torch.manual_seed(seed_override)
+
     args = TrainingArguments(
         output_dir=OUTPUT_DIR,
+        max_steps=max_steps_override if max_steps_override > 0 else -1,
         per_device_train_batch_size=BATCH,
         gradient_accumulation_steps=GRAD_ACCUM,
         num_train_epochs=EPOCHS,
@@ -216,6 +242,7 @@ def main():
         lr_scheduler_type="cosine",
         warmup_steps=warmup_steps,
         logging_steps=1,              # 只有 18 步，每步都打出来
+        seed=seed_override,
         save_strategy="no",           # 太短了，不用中间存
         eval_strategy="epoch",
         bf16=True,
