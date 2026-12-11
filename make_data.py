@@ -131,8 +131,11 @@ def main():
     rng = random.Random(SEED)
     OUT_DIR.mkdir(exist_ok=True)
 
-    arith = make_arithmetic(rng)                      # 80 条
-    term_train, term_test = make_term_shift(rng)      # 20 + 20 条
+    import os
+    npt = int(os.environ.get("N_PER_TYPE", 20))       # 每类题型的条数
+    arith = make_arithmetic(rng, npt)                 # 4 类 × npt
+    n_term = max(1, npt // 2)
+    term_train, term_test = make_term_shift(rng, n_term)   # 2 类 × n_term
 
     train = arith + term_train
     rng.shuffle(train)
