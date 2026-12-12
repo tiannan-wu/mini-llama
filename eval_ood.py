@@ -44,6 +44,33 @@ def extract_number(text: str):
     return int(nums[-1]) if nums else None
 
 
+PROMPT_MODE = os.environ.get("PROMPT_MODE", "chat")
+
+
+def build_prompt(tok, instruction: str, mode: str) -> str:
+    """三种 prompt 构造方式，用于 Q10（tokenization 是否影响 OOD 准确率）。"""
+    if mode == "chat":
+        # a) 模型自己的 chat template —— 训练时用的就是这个
+        return tok.apply_chat_template(
+            [{"role": "user", "content": instruction}],
+            tokenize=False, add_generation_prompt=True,
+        )
+    if mode == "handwritten":
+        # b) 手写格式，不用模型的 template
+        return f"用户：{instruction}\n助手："
+    if mode == "system":
+        # c) chat template + system prompt
+        return tok.apply_chat_template(
+            [{"role": "system", "content": "你是一个计算助手。"},
+             {"role": "user", "content": instruction}],
+            tokenize=False, add_generation_prompt=True,
+        )
+    if mode == "raw":
+        # d) 裸指令，不加任何角色标记
+        return instruction
+    raise ValueError(f"未知 PROMPT_MODE: {mode}")
+
+
 def main():
     adapter = sys.argv[1] if len(sys.argv) > 1 else "out/qlora-local"
     limit = int(sys.argv[2]) if len(sys.argv) > 2 else 80
@@ -67,7 +94,7 @@ def main():
     model.to(DEVICE).eval()
 
     print("=" * 64)
-    print(f"adapter: {adapter}   val: {len(rows)} 条 OOD（数字 60-99）   device: {DEVICE}")
+    print(f"adapter: {adapter}   val: {len(rows)} 条   prompt: {PROMPT_MODE}   device: {DEVICE}")
     print("=" * 64)
 
     correct = 0
@@ -76,13 +103,7 @@ def main():
     with torch.no_grad():
         for i in range(0, len(rows), BATCH):
             chunk = rows[i:i + BATCH]
-            prompts = [
-                tok.apply_chat_template(
-                    [{"role": "user", "content": r["instruction"]}],
-                    tokenize=False, add_generation_prompt=True,
-                )
-                for r in chunk
-            ]
+            prompts = [build_prompt(tok, r["instruction"], PROMPT_MODE) for r in chunk]
             enc = tok(prompts, return_tensors="pt", padding=True).to(DEVICE)
             out = model.generate(
                 **enc, max_new_tokens=12, do_sample=False,
