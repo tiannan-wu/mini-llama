@@ -206,6 +206,11 @@ def build_dataset(tokenizer):
 
 
 def main():
+    # seed 必须在 build_model() 之前：LoRA 的 A/B 初始化也吃 RNG
+    # （之前放在后面，SEED 控制不到 LoRA 初始化 —— 2026-12-20 复核修正）
+    seed_override = int(os.environ.get("SEED", 42))
+    torch.manual_seed(seed_override)
+
     tokenizer = AutoTokenizer.from_pretrained(resolve_model_path(MODEL_NAME), trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -229,8 +234,6 @@ def main():
           f"，warmup {warmup_steps} 步")
 
     max_steps_override = int(os.environ.get("MAX_STEPS", 0))
-    seed_override = int(os.environ.get("SEED", 42))
-    torch.manual_seed(seed_override)
 
     args = TrainingArguments(
         output_dir=OUTPUT_DIR,
