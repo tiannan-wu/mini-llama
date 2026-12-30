@@ -2,7 +2,7 @@
 tokenization 对比：空格让序列变长了多少？
 
 跑法：
-    cd <private-plan>\W03-llama-qlora
+    cd mini-llama
     python tokenize_demo.py
 
 脚本做了编码兜底，Windows 的 GBK 控制台也不会崩。

@@ -2,7 +2,7 @@
 微调前 vs 微调后：一次跑完，出一张对照表。
 
 跑法：
-    cd <private-plan>\W03-llama-qlora
+    cd mini-llama
     python before_after.py
 
 需要先有 out/qlora-local 里的 adapter（qlora_finetune.py 跑过之后就有）。

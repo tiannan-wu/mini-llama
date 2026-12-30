@@ -141,8 +141,6 @@ mini-llama/
 ├─ eval_ood.py              换个指标：在训练没见过的数字上测答案对错
 ├─ before_after.py          微调前后对照
 ├─ tokenize_demo.py         tokenizer 切分演示
-├─ 实验记录-2026-12-08.md              完整实验记录（首次微调）
-├─ 实验记录（已移除）    容量/步数/表示范围三组对照
 └─ data/                    生成的训练/测试数据
 ```
 
